@@ -4,6 +4,33 @@ description: 'New features, improvements, and fixes shipped to the SubVerse plat
 mode: 'center'
 ---
 
+<Update label="Nov 30, 2026">
+  ### Choose how a Condition node waits for its inputs
+
+  When a [Condition](/orchestration/nodes/conditions) node has two or more incoming connections, you can now choose when it runs. Open the node's settings and pick an option under **Inputs**:
+
+  - **All paths** (default): the Condition runs only if every connected input ran. If any input was skipped, for example because an earlier Condition sent the run down a different branch, this Condition is skipped too.
+  - **Any path**: the Condition runs as long as at least one connected input ran. It's skipped only when every input was skipped.
+
+  Either way, the Condition waits until all of its inputs have finished or been skipped before deciding. Hover over the info icon next to **Inputs** to see which steps and branches are connected.
+
+  Use **Any path** to bring branches back together. For example, if an earlier Condition splits into *VIP* and *Standard* paths, both can lead into one follow-up Condition that runs whichever path was taken.
+
+  Existing orchestrations work exactly as before. They use **All paths** unless you change it.
+
+  <Note>
+    This setting has no effect on steps inside a [For Loop](/orchestration/nodes/for-loop). Those steps run once per item in the loop and don't wait for connections from outside it.
+  </Note>
+
+  ### Set what your agent says to call screeners
+
+  You can now control the short reply your voice agent gives when a call screener (like iPhone's Call Screening) asks who's calling. Add your own wording in the new optional **Screening Reply Instructions** field under **Call Settings**, for example: *"Say you are calling from Acme about the customer's recent order."* Leave it empty to use the built-in reply.
+
+  ### Improvements and fixes
+
+  - **More reliable integration connections:** integrations that sign in with OAuth2, such as DeepVue, now renew their access before it expires, even when the provider reports the expiry time in an unusual format. Agents and orchestrations using these connections no longer fail because the sign-in expired.
+</Update>
+
 <Update label="Nov 24, 2026">
   ### Processes: organize your agents by business process
 

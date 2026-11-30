@@ -7,7 +7,7 @@ mode: 'center'
 <Update label="Nov 30, 2026">
   ### Choose how a Condition node waits for its inputs
 
-  When a [Condition](/orchestration/nodes/conditions) node has two or more incoming connections, you can now choose when it runs. Open the node's settings and pick an option under **Inputs**:
+  When a [Condition](/orchestration/nodes/conditions) node has two or more incoming connections, you can now choose whether it waits for all of them to run or continues if any one of them ran. Open the node's settings and pick an option under **Inputs**:
 
   - **All paths** (default): the Condition runs only if every connected input ran. If any input was skipped, for example because an earlier Condition sent the run down a different branch, this Condition is skipped too.
   - **Any path**: the Condition runs as long as at least one connected input ran. It's skipped only when every input was skipped.
@@ -16,7 +16,7 @@ mode: 'center'
 
   Use **Any path** to bring branches back together. For example, if an earlier Condition splits into *VIP* and *Standard* paths, both can lead into one follow-up Condition that runs whichever path was taken.
 
-  Existing orchestrations work exactly as before. They use **All paths** unless you change it.
+  Existing orchestrations work exactly as before. They use **All paths** unless you change it. See [Multiple Inputs](/orchestration/nodes/conditions#multiple-inputs) for details.
 
   <Note>
     This setting has no effect on steps inside a [For Loop](/orchestration/nodes/for-loop). Those steps run once per item in the loop and don't wait for connections from outside it.

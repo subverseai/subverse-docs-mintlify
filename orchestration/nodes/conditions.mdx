@@ -27,6 +27,7 @@ Each Conditions node has one or more **Condition Branches**. Each branch has a *
 | **Rule Type** | Toggle | `Rule-based` — define a field comparison; `AI` — describe the condition in plain language |
 | **+ Add Rule** | Button | Add an additional rule to this branch |
 | **+ Add Condition Branch** | Button | Add a new output branch to the node |
+| **Inputs** | Choice | Shown only when two or more steps connect into this node. `All paths` (default) or `Any path`. See [Multiple Inputs](#multiple-inputs) |
 
 ---
 
@@ -79,6 +80,34 @@ Each condition creates a separate output branch. The node routes data to the **f
 | Branch 1 | `{{ order.total }} >= 1000` |
 | Branch 2 | `{{ order.total }} >= 500` |
 | Branch 3 (Fallback) | Everything else |
+
+---
+
+## Multiple Inputs
+
+When two or more steps connect into a Conditions node, an **Inputs** section appears in its settings. Use it to choose whether the node waits for all of its inputs to run or continues if any one of them ran.
+
+| Option | When the node runs | When the node is skipped |
+|---|---|---|
+| **All paths** (default) | Every connected input ran | At least one input was skipped |
+| **Any path** | At least one connected input ran | Every input was skipped |
+
+An input is skipped when the run didn't reach it. For example, an earlier Conditions node may have sent the run down a different branch.
+
+With either option, the node waits until every input has finished or been skipped before it decides whether to run. Hover over the info icon next to **Inputs** to see which steps and branches connect into the node.
+
+### Example: merging branches
+
+An earlier Conditions node splits orders into a **VIP** branch and a **Standard** branch. Each branch does its own work, and then both connect into one follow-up Conditions node.
+
+- With **All paths**, the follow-up node is always skipped. Only one branch runs for each order, so the other input is always skipped.
+- With **Any path**, the follow-up node runs after whichever branch was taken.
+
+Use **Any path** whenever you bring alternative branches back together. Keep **All paths** when the node should run only after every parallel step has run.
+
+<Note>
+  The **Inputs** setting has no effect on steps inside a [For Loop](./for-loop). Those steps run once for each item in the loop and don't wait for connections from outside it.
+</Note>
 
 ---
 

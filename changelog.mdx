@@ -25,6 +25,18 @@ mode: 'center'
 
   While the Report Assistant builds a report, it now shows each step it's working on, so you can follow its progress.
 
+  ### Dynamic variables from functions carry through the whole session
+
+  When a [custom function](/integrations/agentic-functions/custom-functions) returns values in `dynamicVariables`, they're now saved to the session. This works for functions that run both **during** and **after** a session:
+
+  - **During the session:** values returned by one function are available to every function that runs after it, for the rest of the session.
+  - **After the session:** post-session functions run in order, and each one sees the values returned by the ones before it. For example, one function can look up a customer ID and the next can use it to update your CRM.
+  - **Saved with the session:** returned values are stored on the session, so you can read them later through the [session API](/api-reference/session/fetch).
+
+  <Note>
+    `currentTime` is set by SubVerse and can't be overwritten. Variable names that contain a `.` or start with `$` can be used during the session but aren't saved.
+  </Note>
+
   ### Improvements and fixes
 
   - **Simpler agent setup:** the create-agent screen and agent settings pages are streamlined. Only the languages and models available in your chosen residency are offered, and provider names look the same everywhere.

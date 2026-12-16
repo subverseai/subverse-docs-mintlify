@@ -5,21 +5,62 @@ mode: 'center'
 ---
 
 <Update label="Dec 16, 2026">
-  ### Sign in again after this update
+  ### Authentication: one-time re-login required
 
-  We've made sign-in sessions more secure. You'll be asked to sign in once after this update. Your agents, data, and settings aren't affected.
+  We've hardened session authentication. Existing login sessions are invalidated by this release, so every user must sign in again once. Agents, data, and configuration aren't affected.
 
-  ### Older AI models are retired
+  ### Model deprecations and automatic migration
 
-  Agents that use a retired language, transcript, or voice model are moved to a current one automatically, from the same provider wherever possible. You don't need to change anything.
+  The models below are deprecated and can no longer be selected. Agent versions that reference one, both draft and published, are migrated automatically to the replacement shown. The provider stays the same wherever a replacement is available. No configuration changes are required.
+
+  **Language models (LLM)**
+
+  | Provider | Deprecated models | Replacement |
+  |---|---|---|
+  | Anthropic | Claude Opus 5, Claude Sonnet 5 | Claude Sonnet 5.5 |
+  | Google | Gemini 2.5 Flash, Gemini 3 Flash, Gemini 3.1 Flash Lite, Gemini 3.1 Pro, Gemini 3.5 Flash, Gemini 3.6 Flash, Gemini 3.7 Flash | Gemini 3.5 Flash Lite |
+  | OpenAI | GPT 4.1, GPT 4.1 mini, GPT 4.1 nano, GPT 5, GPT 5 mini, GPT 5 nano, GPT 5.1, GPT 5.2, GPT 5.4, GPT 5.4 nano, GPT 5.6 Sol | GPT 5.4 mini |
+
+  **Realtime / live models (speech-to-speech)**
+
+  | Provider | Deprecated models | Replacement |
+  |---|---|---|
+  | Google | Gemini Live 2.5 Flash, Gemini Live 3.1 Flash, Gemini Live 3.8 | Gemini 4 Live |
+  | OpenAI | GPT Live 1, GPT Realtime 2, GPT Realtime 2.1, GPT Realtime 2.1 Mini | GPT Live 1.1 |
+
+  **Speech-to-text (STT)**
+
+  | Provider | Deprecated models | Replacement |
+  |---|---|---|
+  | Deepgram | Nova 2 | Nova 3 |
+  | Google | Chirp 3, Telephony | Deepgram Nova 3 |
+  | OpenAI | GPT Live Transcribe, GPT Realtime Whisper | Deepgram Nova 3 |
+  | Sarvam | Saaras v3, Saarika v2.5 | Saaras v4 |
+
+  **Text-to-speech (TTS)**
+
+  | Provider | Deprecated models | Replacement |
+  |---|---|---|
+  | Azure | Default | ElevenLabs v4 Turbo |
+  | Cartesia | Sonic 3, Sonic 3.5 | Sonic 3.6 |
+  | Deepgram | Flux | ElevenLabs v4 Turbo |
+  | ElevenLabs | Turbo v2.5, v3 Conversational | v4 Turbo |
+  | Google | Default, Gemini 2.5 Flash TTS, Gemini 3.1 Flash TTS, Gemini 3.8 Flash Lite TTS | ElevenLabs v4 Turbo |
+  | Inworld | TTS 1.5 max, TTS 1.5 mini | Realtime TTS-2 |
+  | Murf | Falcon 2 | ElevenLabs v4 Turbo |
+  | OpenAI | GPT 4o mini TTS | ElevenLabs v4 Turbo |
+  | Sarvam | Bulbul v3 | Bulbul v4 Flash |
+  | Smallest | Lightning v2 | ElevenLabs v4 Turbo |
 
   <Note>
-    If your agent used a retired model, make a quick test call to check that you're happy with how it sounds and responds.
+    When a TTS model moves to a different provider, the agent is assigned a new ElevenLabs voice that matches its configured gender. Run a test call on migrated agents to validate voice output, latency, and prompt behavior.
   </Note>
 
   ### Improvements and fixes
 
-  - **Live voice models:** when your agent uses a live model, you can now choose from that provider's transcript and voice models, where available. Before, these settings were locked.
+  - **Seamless agent-to-agent transitions:** [agent handoffs](/integrations/agentic-functions/agent-handoff) in voice calls are smoother. Agents with matching model configurations now share the same LLM, STT, TTS, and turn-detection instances, so active streams and realtime sessions can stay open across the handoff instead of being re-initialized.
+  - **Gemini 4 Live and GPT Live:** fixed model initialization and API routing issues that could prevent voice agents from running on these models.
+  - **STT and TTS selection for live models:** agents that use a live model can now be configured with that provider's STT and TTS models, where supported. Previously, these settings were locked.
 </Update>
 
 <Update label="Dec 14, 2026">

@@ -4,6 +4,31 @@ description: 'New features, improvements, and fixes shipped to the SubVerse plat
 mode: 'center'
 ---
 
+<Update label="Dec 17, 2026">
+  ### Session History: real-time event streaming
+
+  [Session History](/monitor/session-history) now receives session events over a persistent WebSocket connection, replacing manual refresh.
+
+  - **Session list:** session creation and status transitions are pushed to the list as they occur. The manual refresh control has been removed.
+  - **Session details:** for active chat and email sessions, transcript entries, including messages, function calls, and function results, are streamed to the open session. Post-session analysis is pushed on completion.
+  - **Connection recovery:** dropped connections are re-established automatically with exponential backoff. While disconnected, the dashboard falls back to polling the API at 30-second intervals.
+  - **Access control:** event delivery enforces the existing role permissions and agent-level access restrictions.
+
+  ### Knowledge base: ingestion and retrieval updates
+
+  The ingestion changes apply to [knowledge bases](/integrations/knowledge-base) created from this release onward.
+
+  - **Embedding model:** document and query embeddings now use Google `gemini-embedding-001` in place of OpenAI embeddings. Embedding requests are processed in India for organizations that enforce the India agent region, and in the US for all others.
+  - **Structured `.xlsx` ingestion:** workbooks are parsed per worksheet, with the first non-empty row treated as the header. Each subsequent row is indexed as column-value pairs, preserving tabular context when content is split into chunks.
+  - **Retrieval pipeline:** for chat and email agents, the five highest-ranked chunks are passed directly to the agent's configured LLM with source metadata (file, worksheet, and page, where available). The intermediate LLM synthesis step has been removed.
+
+  ### Improvements and fixes
+
+  - **Transcript auto-scroll:** the transcript view tracks the latest entry, pauses when the user scrolls up, and resumes when the user returns to the bottom.
+  - **Date range rollover:** the **Today** filter in Session History now advances to the current date when the page remains open past midnight.
+  - **Background request errors:** Error during background refetch no longer redirect to the error page when data is already loaded.
+</Update>
+
 <Update label="Dec 16, 2026">
   ### Authentication: one-time re-login required
 
